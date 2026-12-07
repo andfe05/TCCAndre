@@ -1,0 +1,12 @@
+{
+  "latex-workshop.latex.rootFile.indicator": "\\begin{document}",
+  "latex-workshop.latex.search.rootFiles.include": [
+    "projeto_de_pesquisa.tex"
+  ],
+  "latex-workshop.latex.search.rootFiles.exclude": [
+    "config/**/*.tex",
+    "estrutura/**/*.tex"
+  ],
+  "latex-workshop.latex.build.rootfileInStatus": true
+}
+
