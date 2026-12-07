@@ -57,7 +57,7 @@ Os herbários reúnem exemplares botânicos preservados e informações associad
 
 A organização das informações de um herbário é necessária para que os exemplares possam ser localizados e consultados. \citeonline{gasper2021digitalizacao} descrevem esse percurso como um processo que começa pela digitação dos dados das etiquetas em um banco de dados e avança para a digitalização de cada amostra, com a obtenção simultânea de imagens em alta resolução. Estudos sobre a digitalização de coleções botânicas também apontam que a disponibilização de dados e imagens pode ampliar as possibilidades de consulta e reduzir a necessidade de manuseio dos exemplares físicos \cite{thompson2023digitisation,paton2026digitisation}.
 
-Nesse contexto, este trabalho propõe o desenvolvimento de uma plataforma web para apoiar a catalogação e a consulta do acervo do Herbário do IFPI -- Campus Floriano. A proposta concentra-se em um conjunto delimitado de funcionalidades, como o cadastro e a consulta de registros de exsicatas, com informações de identificação e coleta e, quando disponíveis, imagens dos exemplares. A definição dos campos e das funcionalidades deverá considerar as necessidades dos responsáveis pelo herbário.
+Nesse contexto, este trabalho propõe o desenvolvimento do FLORIF, uma plataforma web para apoiar a catalogação e a consulta do acervo do Herbário do IFPI -- Campus Floriano. A proposta concentra-se em um conjunto delimitado de funcionalidades, como o cadastro e a consulta de registros de exsicatas, com informações de identificação e coleta e, quando disponíveis, imagens dos exemplares. A definição dos campos e das funcionalidades deverá considerar as necessidades dos responsáveis pelo herbário.
 
 Espera-se que a plataforma ofereça uma forma organizada de registrar e acessar as informações do acervo e sirva como base para futuras ampliações. Assim, o trabalho articula o desenvolvimento de software a uma necessidade concreta do campus, com foco em uma solução de alcance compatível com o projeto de conclusão de curso.
 
@@ -66,7 +66,7 @@ Espera-se que a plataforma ofereça uma forma organizada de registrar e acessar 
 
 O problema de pesquisa constitui o elemento central que orienta todo o desenvolvimento do estudo. Conforme \citeonline{gil2019}, um problema bem formulado deve ser claro, preciso e operacional, permitindo a definição de objetivos específicos e a escolha de métodos adequados para sua investigação.
 
-No contexto desta pesquisa, observa-se que as informações sobre as exsicatas do Herbário do IFPI -- Campus Floriano estão associadas aos próprios exemplares e a um livro de registro \cite{lopes2023herbario}, o que torna os dados dependentes da conservação do material físico e restringe sua consulta ao acesso presencial. Esta situação tem gerado a perda de exemplares por deterioração, como a de cerca de 300 exsicatas descartadas quando as atividades foram retomadas em 2018 \cite{lopes2023herbario}, evidenciando a necessidade de estudos que possam contribuir para sua compreensão e possível solução.
+No contexto desta pesquisa, observa-se que as informações sobre as exsicatas do Herbário do IFPI -- Campus Floriano estão associadas aos próprios exemplares e a um livro de registro \cite{lopes2023herbario}, o que torna os dados dependentes da conservação do material físico e restringe sua consulta ao acesso presencial. Essa fragilidade já se manifestou no histórico do herbário: quando as atividades foram retomadas, em 2018, cerca de 300 exsicatas precisaram ser descartadas por deterioração \cite{lopes2023herbario}, e, com cada exemplar descartado, perdeu-se também a etiqueta que o acompanhava.
 
 Diante do exposto, formula-se o seguinte problema de pesquisa:
 
@@ -89,7 +89,7 @@ Desenvolver uma plataforma web para o registro e a organização das exsicatas d
 \label{subsubsec:objetivos-especificos}
 
 \begin{enumerate}
-    \item Compreender o processo de coleta, identificação, armazenamento e consultas das exsicatas do acervo; 
+    \item Compreender o processo de coleta, identificação, armazenamento e consulta das exsicatas do acervo;
     \item Modelar o banco de dados a partir das informações levantadas e das práticas de curadoria de herbários;
     \item Implementar a área de gerenciamento do acervo, com cadastro, edição e associação de imagens às exsicatas;
     \item Implementar a área pública de consulta ao catálogo, com busca e visualização dos registros;
@@ -150,7 +150,19 @@ Depois de herborizadas e incorporadas à coleção, as plantas passam a ser deno
 
 A curadoria não termina no tombamento. \citeonline{paton2026digitisation} observam que a digitalização traz novas rotinas ao herbário, como manter o catálogo digital atualizado com as novas incorporações, com as identificações revistas e com informações adicionais, a exemplo de dados georreferenciados e de localidades exatas de coleta; os autores citam ainda o caso de um herbário em que pesquisadores visitantes registram as novas identificações diretamente na base de dados institucional. \citeonline{gasper2021digitalizacao} acrescentam que, em herbários brasileiros de pequeno porte, a pré-revisão das amostras, com restauro prévio quando necessário, e a fixação de códigos de barras permitiram uma digitalização mais rápida, e relatam problemas na numeração do acervo associados a perdas de espécimes que não haviam sido atualizadas na base de dados. Quanto à conservação, o levantamento de \citeonline{gasper2020herbarios} aponta a climatização, presente em cerca de 70\% das coleções, e a fumigação anual, adotada em metade delas, como práticas que asseguram a preservação das amostras.
 
-No Herbário do IFPI -- Campus Floriano, as coordenadoras adquiriram por conta própria um curso de introdução à taxonomia de campo para treinar os discentes nas atividades de herborização, e o registro dos exemplares era mantido em um livro de registro criado em 2007 \cite{lopes2023herbario}. O \autoref{qua:etapas} sintetiza as etapas descritas e as informações geradas em cada uma delas, que são justamente os dados que uma plataforma de catalogação precisa representar.
+No Herbário do IFPI -- Campus Floriano, as coordenadoras adquiriram por conta própria um curso de introdução à taxonomia de campo para treinar os discentes nas atividades de herborização, e o registro dos exemplares era mantido em um livro de registro criado em 2007 \cite{lopes2023herbario}.
+
+A \autoref{fig:exsicata-ifpi} mostra uma exsicata do acervo atual do herbário, fotografada pelo autor. O exemplar, um ramo de umbu (\textit{Spondias tuberosa}, Anacardiaceae), está fixado à cartolina em alguns pontos e acompanhado de um envelope de papel, no canto inferior esquerdo, e de um carimbo de registro com o número 134, no canto superior direito. A etiqueta, no canto inferior direito, traz os campos família, nome científico, determinador, nome vulgar, hábito, ambiente, cor da flor, local da coleta, coletor(es), data e observações; nesse exemplar, os campos de determinador e de cor da flor não foram preenchidos. Esses campos são um ponto de partida concreto para a modelagem dos dados da plataforma, que também precisará admitir informações ausentes ou incompletas.
+
+\begin{figure}[H]
+    \centering
+    \caption{Exsicata de umbu (\textit{Spondias tuberosa}) do Herbário do IFPI -- Campus Floriano}
+    \label{fig:exsicata-ifpi}
+    \includegraphics[width=0.55\textwidth]{img/exsicata_herbario_ifpi.jpg}
+    \fonte{Acervo do Herbário do IFPI -- Campus Floriano. Fotografia do autor (2026).}
+\end{figure}
+
+O \autoref{qua:etapas} sintetiza as etapas descritas e as informações geradas em cada uma delas, que são justamente os dados que uma plataforma de catalogação precisa representar.
 
 \begin{quadro}[H]
     \centering
@@ -177,27 +189,14 @@ Tradicionalmente, o acesso às informações de uma exsicata exige o manuseio do
 
 A informatização dos herbários responde a esse problema, e o processo ainda está em curso no Brasil. No levantamento de \citeonline{gasper2020herbarios}, apenas 32\% das coleções estavam totalmente digitalizadas e 65 delas (46,7\%) não possuíam nenhuma imagem de seus espécimes; entre os sistemas de gerenciamento, o Brahms era citado por 35\% dos curadores, seguido pelas planilhas eletrônicas (28\%) e pelo Jabot (17\%). Onde a digitalização avançou, o ganho de acesso é expressivo: os pesquisadores passam a consultar milhões de registros e imagens de espécimes de qualquer lugar com conexão à internet, dispensando o deslocamento e o envio de material \cite{iwanycki2026promise}. \citeonline{gasper2021digitalizacao} descrevem esse fluxo em herbários brasileiros de pequeno porte, no qual a digitação dos dados de etiqueta é seguida da digitalização de cada amostra com câmera profissional, apoiada por software de banco de dados e por leitor de código de barras; o esforço conjunto de cinco coleções disponibilizou 118.000 imagens de espécimes on-line. \citeonline{thompson2023digitisation} também examinam o fluxo de digitalização em um herbário universitário.
 
-A \autoref{fig:exsicata-digital} mostra uma exsicata digitalizada do herbário FURB, um dos acervos envolvidos nesse esforço: a imagem registra o exemplar e a sua etiqueta e permite a consulta sem o manuseio do material físico.
+A relação entre o acervo físico e o acervo digital não é de substituição. \citeonline{paton2026digitisation} argumentam que a digitalização amplia o valor dos espécimes físicos, mas que estes permanecem fundamentais para o estudo de características que ainda não são capturadas digitalmente: embora imagens em alta resolução forneçam boa parte da informação de que os taxonomistas precisam para o seu trabalho, os pesquisadores com frequência ainda necessitam examinar o material. A plataforma proposta nesta pesquisa se situa, portanto, no primeiro conjunto de usos, o de organizar e disponibilizar os dados e as imagens do próprio acervo do Herbário do IFPI -- Campus Floriano, como a fotografia da \autoref{fig:exsicata-ifpi}, apoiando a rotina de registro e reduzindo o manuseio nas consultas que o meio digital já atende, sem pretender substituir o exame do exemplar quando ele for necessário.
 
-\begin{figure}[H]
-    \centering
-    \caption{Exsicata digitalizada do herbário FURB}
-    \label{fig:exsicata-digital}
-    \includegraphics[width=0.5\textwidth]{img/exsicata_digital.png}
-    \fonte{Adaptado de \citeonline[p.~692]{gasper2021digitalizacao}.}
-\end{figure}
-
-A relação entre o acervo físico e o acervo digital não é de substituição. \citeonline{paton2026digitisation} argumentam que a digitalização amplia o valor dos espécimes físicos, mas que estes permanecem fundamentais para o estudo de características que ainda não são capturadas digitalmente: embora imagens em alta resolução forneçam boa parte da informação de que os taxonomistas precisam para o seu trabalho, os pesquisadores com frequência ainda necessitam examinar o material. A plataforma proposta nesta pesquisa se situa, portanto, no primeiro conjunto de usos, o de organizar e disponibilizar os dados e as imagens do próprio acervo do Herbário do IFPI -- Campus Floriano, apoiando a rotina de registro e reduzindo o manuseio nas consultas que o meio digital já atende, sem pretender substituir o exame do exemplar quando ele for necessário.
-
-Para que os dados possam ser compartilhados, é útil adotar padrões. O \textit{Darwin Core} é um padrão do \textit{Biodiversity Information Standards} (TDWG) que oferece um conjunto de termos para descrever e compartilhar dados sobre a ocorrência de organismos e sobre os espécimes de coleções biológicas \cite{tdwg2009darwincore}. \citeonline{heberling2022bigdata} o situa entre os desenvolvimentos centrais da informática da biodiversidade, por constituir um conjunto compartilhado de termos definidos de modo explícito que viabiliza a integração de bilhões de registros e que continua a evoluir conforme as necessidades da comunidade. Adotá-lo como referência para a modelagem dos campos da plataforma facilita uma eventual integração futura com redes de herbários.
-% VERIFICAR: confirmar no site do TDWG (https://dwc.tdwg.org) a descrição do padrão
-% e, se for citar termos específicos (ex.: recordedBy, catalogNumber), conferir os nomes.
+Para que os dados possam ser compartilhados, é útil adotar padrões. O \textit{Darwin Core} é um padrão do \textit{Biodiversity Information Standards} (TDWG), ratificado em 2009, que reúne um glossário de termos, com identificadores, rótulos e definições, destinado a facilitar o compartilhamento de informações sobre a diversidade biológica \cite{tdwg2009darwincore}. \citeonline{heberling2022bigdata} o situa entre os desenvolvimentos centrais da informática da biodiversidade, por constituir um conjunto compartilhado de termos definidos de modo explícito que viabiliza a integração de bilhões de registros e que continua a evoluir conforme as necessidades da comunidade. Adotá-lo como referência para a modelagem dos campos da plataforma facilita uma eventual integração futura com redes de herbários.
 
 \subsection{PROCESSO DE DESENVOLVIMENTO DE SOFTWARE}
 \label{subsec:processo-software}
 
 Um processo de software é um conjunto de atividades que levam à produção de um sistema; em geral, essas atividades abrangem a especificação (levantamento e análise de requisitos), o projeto e a implementação, a validação (testes) e a evolução do software \cite{sommerville2011}. As organizações escolhem e combinam essas atividades de modos diferentes, o que dá origem a modelos de processo mais sequenciais ou mais iterativos.
-% VERIFICAR: conferir com o livro (edição, capítulo 2 - Processos de software) antes de entregar.
 
 Entre as abordagens iterativas, o \textit{Scrum} é um arcabouço leve que ajuda pessoas, equipes e organizações a gerar valor por meio de soluções adaptativas para problemas complexos \cite{schwaber2020scrum}. Ele se baseia no empirismo, ou seja, na tomada de decisão a partir do que se observa, e em três pilares: transparência, inspeção e adaptação \cite{schwaber2020scrum}. O trabalho é organizado em \textit{Sprints}, ciclos de no máximo um mês em que se produz um incremento utilizável do produto, e cada \textit{Sprint} contém eventos como o planejamento (\textit{Sprint Planning}), a reunião diária (\textit{Daily Scrum}), a revisão (\textit{Sprint Review}) e a retrospectiva (\textit{Sprint Retrospective}) \cite{schwaber2020scrum}. Os requisitos ficam em uma lista ordenada, o \textit{Product Backlog}, de onde se seleciona o que será feito em cada \textit{Sprint} (\textit{Sprint Backlog}) \cite{schwaber2020scrum}.
 
@@ -233,7 +232,7 @@ O \autoref{qua:tecnologias} compara as tecnologias escolhidas com alternativas u
 \subsection{ESTUDOS E SISTEMAS RELACIONADOS}
 \label{subsec:estudos-relacionados}
 
-Existem sistemas voltados à informatização e à disponibilização de acervos de herbários. O Projeto Reflora foi estabelecido para repatriar imagens em alta resolução de espécimes brasileiros depositados em herbários europeus e norte-americanos e para digitalizar as coleções brasileiras, constituindo uma rede de herbários no país \cite{gasper2021digitalizacao}. Para isso, foi instalada uma estação móvel de digitalização em doze herbários parceiros, o que resultou na digitalização de quase cinco milhões de espécimes para o Herbário Virtual Reflora, incluindo o compartilhamento de dados e imagens do Muséum National d'Histoire Naturelle, em Paris, e do Royal Botanic Gardens, em Kew \cite{paton2026digitisation}. O Jabot, desenvolvido no Jardim Botânico do Rio de Janeiro a partir de 2003 pela equipe da própria instituição, com software livre (PHP e PostgreSQL), armazena cerca de 746 mil registros, com um acréscimo médio anual da ordem de 30 mil novas amostras, e adota o \textit{Darwin Core} entre os seus requisitos não funcionais \cite{silva2017jabot}. Outra solução é o Symbiota, plataforma exclusivamente web para a criação de comunidades de informação sobre biodiversidade baseadas em espécimes-testemunho (\textit{voucher}), que oferece amplos recursos de troca de dados \cite{gries2014symbiota}.
+Existem sistemas voltados à informatização e à disponibilização de acervos de herbários. O Projeto Reflora foi estabelecido para repatriar imagens em alta resolução de espécimes brasileiros depositados em herbários europeus e norte-americanos e para digitalizar as coleções brasileiras, constituindo uma rede de herbários no país \cite{gasper2021digitalizacao}. Para isso, foi instalada uma estação móvel de digitalização em doze herbários parceiros, o que resultou na digitalização de quase cinco milhões de espécimes para o Herbário Virtual Reflora, incluindo o compartilhamento de dados e imagens do Muséum National d'Histoire Naturelle, em Paris, e do Royal Botanic Gardens, em Kew \cite{paton2026digitisation}. O Jabot, desenvolvido no Jardim Botânico do Rio de Janeiro a partir de 2003 pela equipe da própria instituição, com ferramentas de software livre (PHP e PostgreSQL), armazena cerca de 746 mil registros, com um acréscimo médio anual da ordem de 30 mil novas amostras, e adota o \textit{Darwin Core} entre os seus requisitos não funcionais \cite{silva2017jabot}. Outra solução é o Symbiota, plataforma exclusivamente web para a criação de comunidades de informação sobre biodiversidade baseadas em espécimes-testemunho (\textit{voucher}), que oferece amplos recursos de troca de dados \cite{gries2014symbiota}.
 
 Há ainda iniciativas que integram vários acervos. O Instituto Nacional de Ciência e Tecnologia Herbário Virtual da Flora e dos Fungos (INCT-HVFF), aprovado em 2008 e em atividade desde 2009, tem como objetivos disponibilizar dados de herbários de forma livre, aberta e integrada, repatriar dados de coletas brasileiras depositadas no exterior e melhorar a qualidade dos acervos dos herbários do país, e disponibiliza o Herbário Virtual por meio da rede \textit{speciesLink} \cite{incthvff2026}. O Herbário Virtual Glaziou usa essa mesma rede para reunir informações e imagens das exsicatas coletadas por Auguste Glaziou no Brasil e depositadas no Museu Nacional do Rio de Janeiro e no Museu Nacional de História Natural de Paris \cite{glaziou2026}. Fora do Brasil, o Herbario Digital chileno oferece catálogo taxonômico, busca de imagens, seção de espécimes e mapa sobre a flora vascular do país \cite{herbariodigital2026}.
 
@@ -263,7 +262,7 @@ Esses sistemas mostram que a informatização de herbários é uma prática cons
 \section{METODOLOGIA}
 \label{sec:metodologia}
 
-Esta seção descreve os procedimentos que serão adotados para alcançar os objetivos propostos. São apresentados a caracterização da pesquisa, o método \textit{Design Science Research} (DSR) e seus fundamentos, as etapas de execução, os participantes, as técnicas de coleta e de análise dos dados e os aspectos éticos.
+Esta seção descreve os procedimentos que serão adotados para alcançar os objetivos propostos. São apresentados a caracterização da pesquisa, o método \textit{Design Science Research} (DSR) e seus fundamentos, as etapas de execução, os participantes e as técnicas de coleta e de análise dos dados.
 
 \subsection{CARACTERIZAÇÃO DA PESQUISA}
 \label{subsec:caracterizacao}
@@ -272,9 +271,7 @@ Quanto à natureza, a pesquisa é aplicada, pois busca produzir um artefato, uma
 
 Quanto aos objetivos, a pesquisa caracteriza-se como exploratória. Segundo \citeonline{gil2019}, pesquisas dessa natureza buscam proporcionar maior familiaridade com o problema e têm como objetivo o aprimoramento de ideias ou a descoberta de intuições. Esse caráter é adequado porque os requisitos da plataforma ainda não estão definidos e serão construídos com a equipe do herbário ao longo do trabalho.
 
-Quanto à abordagem, a pesquisa é predominantemente qualitativa, complementada por dados quantitativos descritivos. Conforme \citeonline{creswell2018}, a abordagem qualitativa destina-se a explorar e compreender o significado que indivíduos ou grupos atribuem a um problema; neste trabalho, ela orienta o levantamento das necessidades da equipe do herbário e a análise das percepções dos participantes sobre a plataforma. Os dados quantitativos, como a taxa de conclusão de tarefas e a pontuação de usabilidade obtidas na avaliação, serão tratados por estatística descritiva, sem pretensão de generalização.
-% VERIFICAR: a entrada creswell2018 é a tradução "Projeto de pesquisa" (Artmed); confira no
-% livro o trecho que define a pesquisa qualitativa e, se possível, o ano e a edição da sua cópia.
+Quanto à abordagem, a pesquisa é predominantemente qualitativa, complementada por dados quantitativos descritivos. Conforme \citeonline{creswell2010}, a abordagem qualitativa destina-se a explorar e compreender o significado que indivíduos ou grupos atribuem a um problema; neste trabalho, ela orienta o levantamento das necessidades da equipe do herbário e a análise das percepções dos participantes sobre a plataforma. Os dados quantitativos, como a taxa de conclusão de tarefas e a pontuação de usabilidade obtidas na avaliação, serão tratados por estatística descritiva, sem pretensão de generalização.
 
 Quanto aos procedimentos técnicos, adota-se a DSR como método principal, apoiada por pesquisa bibliográfica, que, conforme \citeonline{marconi2017}, caracteriza-se pelo levantamento de contribuições teóricas já publicadas sobre o tema, e por análise documental dos registros do próprio herbário.
 
@@ -290,6 +287,7 @@ O autor também destaca o caráter empírico do estudo de sistemas computacionai
 A partir desses fundamentos, \citeonline{dresch2015dsr} apresentam a DSR como o método que fundamenta e operacionaliza a pesquisa quando o que se pretende alcançar é um artefato ou uma prescrição, isto é, quando o propósito é projetar soluções para problemas reais, e não apenas descrever ou explicar fenômenos. É o caso desta pesquisa, cujo resultado principal é uma plataforma web construída para uma necessidade identificada no campus.
 
 Para conduzir a pesquisa, adota-se o processo proposto por \citeonline{peffers2007dsrm}, que organiza a DSR em seis atividades: identificação do problema e motivação; definição dos objetivos da solução; projeto e desenvolvimento; demonstração; avaliação; e comunicação. Embora apresentadas em sequência, as atividades não precisam ser percorridas sempre na mesma ordem: a pesquisa pode ter diferentes pontos de entrada, e os resultados da avaliação e da comunicação podem levar o pesquisador de volta à definição dos objetivos ou ao projeto e desenvolvimento \cite{peffers2007dsrm}. Neste trabalho, o ponto de entrada é o próprio problema, já documentado no histórico do herbário \cite{lopes2023herbario}.
+
 
 \subsection{ETAPAS DA PESQUISA}
 \label{subsec:etapas}
@@ -331,7 +329,6 @@ As informações obtidas serão registradas como requisitos funcionais e não fu
 \label{subsubsec:etapa3}
 
 Nesta etapa, determinam-se a funcionalidade e a arquitetura do artefato e procede-se à sua construção \cite{peffers2007dsrm}. Ela abrange o segundo, o terceiro e o quarto objetivos específicos e será conduzida com o \textit{Scrum} (\autoref{subsec:processo-software}), adaptado a um projeto individual: o trabalho será organizado em \textit{Sprints} de duas semanas, o autor atuará como desenvolvedor e responsável pela ordenação do \textit{Product Backlog}, a equipe do herbário atuará como fonte dos requisitos e avaliadora dos incrementos, e o orientador acompanhará o andamento ao longo das \textit{Sprints}.
-% VERIFICAR/ALINHAR com o orientador: duração das Sprints (duas semanas) e papéis.
 
 O desenvolvimento seguirá a ordem dos objetivos específicos. Primeiro, será elaborado o modelo de dados, com o modelo entidade-relacionamento e sua implementação no PostgreSQL com a extensão PostGIS (objetivo 2). Em seguida, será implementada a área de gerenciamento do acervo, com autenticação, cadastro, edição e associação de imagens às exsicatas (objetivo 3). Por fim, será implementada a área pública de consulta, com busca e visualização dos registros (objetivo 4). Ao final de cada \textit{Sprint}, sempre que possível, o incremento produzido será apresentado à equipe do herbário em uma revisão (\textit{Sprint Review}) \cite{schwaber2020scrum}, o que reproduz o ciclo de construir, observar e aperfeiçoar descrito por \citeonline{simon1996}. O código-fonte será versionado com Git.
 
@@ -347,7 +344,7 @@ Nesta etapa, observa-se e mede-se o quanto o artefato contribui para a solução
 
 Cada participante executará um roteiro de tarefas representativas, sob observação. Para a equipe, as tarefas incluirão cadastrar uma exsicata, corrigir sua identificação, associar uma imagem e localizar um registro pelo número de tombo; para os visitantes, buscar exsicatas por nome científico ou por família e visualizar a ficha e a imagem de um exemplar. Após as tarefas, os participantes responderão ao questionário \textit{System Usability Scale} (SUS) \cite{brooke1996sus} e a perguntas abertas sobre dificuldades e sugestões.
 
-A plataforma será considerada adequada à medida que atender aos requisitos definidos na Etapa 2, permitir a conclusão das tarefas pelos participantes e obter percepções favoráveis de uso. Os problemas encontrados serão registrados no \textit{Product Backlog} e, se o cronograma permitir, tratados em um novo ciclo de projeto e desenvolvimento, conforme a iteração prevista por \citeonline{peffers2007dsrm}.
+A plataforma será considerada adequada à medida que atender aos requisitos definidos na Etapa 2, permitir a conclusão das tarefas pelos participantes e obter percepções favoráveis de uso; as metas de referência para esses critérios estão na \autoref{subsec:indicadores}. Os problemas encontrados serão registrados no \textit{Product Backlog} e, se o cronograma permitir, tratados em um novo ciclo de projeto e desenvolvimento, conforme a iteração prevista por \citeonline{peffers2007dsrm}.
 
 \subsubsection{Etapa 6: comunicação}
 \label{subsubsec:etapa6}
@@ -360,13 +357,11 @@ Nesta etapa, comunicam-se o problema, o artefato, sua utilidade e novidade, o ri
 A pesquisa envolverá dois grupos de participantes, selecionados por amostragem não probabilística. O primeiro grupo é formado pela equipe responsável pelo herbário, composta pelas coordenadoras e pelos discentes que atuam nas atividades do acervo. Esse grupo foi escolhido de forma intencional, por conhecer a rotina de catalogação, e participará das Etapas 1, 2, 3 e 5.
 
 O segundo grupo é formado por visitantes, representados por estudantes do campus, com prioridade para os do curso de Ciências Biológicas, que utilizam o herbário como espaço de aprendizagem prática \cite{lopes2023herbario}. Esses participantes serão recrutados por conveniência, e estima-se a participação de cinco a dez estudantes na Etapa 5. Como a abordagem é predominantemente qualitativa, não se busca representatividade estatística, e sim a identificação de problemas de uso e de percepções sobre a plataforma.
-% VERIFICAR/ALINHAR com o orientador: número de visitantes e se haverá participantes
-% externos ao campus (ex.: pesquisadores de outras instituições).
 
 \subsection{TÉCNICAS DE COLETA DE DADOS}
 \label{subsec:coleta-dados}
 
-Os dados serão coletados por meio dos seguintes instrumentos, cujos roteiros constarão em apêndice:
+Os dados serão coletados por meio dos seguintes instrumentos:
 
 \begin{itemize}
     \item \textbf{Entrevista semiestruturada:} realizada com a equipe do herbário na Etapa 2, com um roteiro de perguntas sobre a coleta, a identificação, o tombamento, o armazenamento e a consulta das exsicatas, permitindo aprofundar temas que surgirem durante a conversa;
@@ -385,23 +380,63 @@ Os dados quantitativos serão analisados por estatística descritiva. Para o rot
 
 Por fim, os resultados serão confrontados com os requisitos definidos na Etapa 2, para avaliar a adequação entre o ambiente interno da plataforma e o ambiente externo do herbário, nos termos de \citeonline{simon1996}.
 
-\subsection{ASPECTOS ÉTICOS}
-\label{subsec:aspectos-eticos}
-
-A participação na pesquisa será voluntária, e os participantes poderão desistir a qualquer momento, sem prejuízo. Todos assinarão o Termo de Consentimento Livre e Esclarecido (TCLE), e suas identidades serão preservadas na apresentação dos resultados. Os dados coletados serão utilizados exclusivamente para os fins desta pesquisa, e as fotografias produzidas se restringirão às exsicatas, sem registro de imagem dos participantes.
 
 
 \section{RESULTADOS ESPERADOS}
 \label{sec:resultados-esperados}
 
-Os resultados esperados descrevem os produtos, impactos e transformações que a pesquisa pretende alcançar, devendo alinhar-se aos objetivos propostos:
+Os resultados esperados decorrem dos objetivos específicos (\autoref{subsubsec:objetivos-especificos}) e das etapas da DSR (\autoref{subsec:etapas}). Como a DSR se volta à produção de artefatos e prescrições \cite{dresch2015dsr}, o resultado principal é a própria plataforma, acompanhada dos produtos gerados em cada etapa e das recomendações extraídas de sua avaliação.
+
+\subsection{PRODUTOS E ENTREGÁVEIS}
+\label{subsec:produtos}
+
+Ao final da pesquisa, espera-se entregar:
 
 \begin{itemize}
-    \item \textbf{Impactos científicos}: [CONTRIBUIÇÃO PARA O AVANÇO TEÓRICO DA ÁREA];
-    \item \textbf{Impactos tecnológicos/sociais}: [MUDANÇAS ESPERADAS NO CONTEXTO PRÁTICO];
-    \item \textbf{Produtos e entregáveis}: [LISTAR RELATÓRIOS, SOFTWARES OU ARTIGOS GERADOS];
-    \item \textbf{Indicadores de acompanhamento}: [DEFINIR MÉTRICAS E METAS DE AVALIAÇÃO].
+    \item \textbf{Requisitos da plataforma:} requisitos funcionais e não funcionais escritos como histórias de usuário e organizados no \textit{Product Backlog}, com a correspondência entre os campos de informação do herbário e os termos do \textit{Darwin Core} (Etapa 2);
+    \item \textbf{Modelo de dados:} modelo entidade-relacionamento e sua implementação no PostgreSQL com a extensão PostGIS (objetivo 2);
+    \item \textbf{Plataforma web:} área de gerenciamento do acervo, com autenticação, cadastro, edição e associação de imagens às exsicatas, e área pública de consulta, com busca e visualização dos registros, implantadas em servidor do IFPI -- Campus Floriano (objetivos 3 e 4);
+    \item \textbf{Registros iniciais do acervo:} conjunto de exsicatas reais cadastradas na demonstração, com os dados das etiquetas e do livro de registro e as fotografias dos exemplares (Etapa 4);
+    \item \textbf{Documentação técnica e manual de uso:} instruções de instalação, descrição do modelo de dados, código-fonte versionado com Git e manual de uso destinado à equipe do herbário (Etapa 6);
+    \item \textbf{Trabalho de conclusão de curso:} texto final, com os resultados da avaliação (objetivo 5), e defesa pública.
 \end{itemize}
+
+\subsection{IMPACTOS ESPERADOS}
+\label{subsec:impactos}
+
+No herbário, o impacto mais direto é que os dados de cada exsicata cadastrada passarão a existir de forma independente do exemplar físico e do livro de registro. Isso reduz o risco de perda de informação observado no histórico do acervo \cite{lopes2023herbario} e dá à equipe meios de localizar exemplares pelo número de tombo, de manter as identificações atualizadas e de acompanhar as novas incorporações, rotinas que, segundo \citeonline{paton2026digitisation}, passam a fazer parte da curadoria após a informatização.
+
+Do ponto de vista social e educacional, estudantes de Ciências Biológicas e demais visitantes poderão consultar o catálogo e as imagens das exsicatas sem depender do acesso presencial ao herbário. A consulta on-line também reduz o manuseio dos exemplares \cite{thompson2023digitisation}, contribuindo para a sua conservação, embora o exame do material físico continue necessário em parte dos estudos \cite{paton2026digitisation}. Espera-se, ainda, que o catálogo possa ser usado como apoio em aulas de Botânica, ampliando o papel didático do herbário descrito por \citeonline{lopes2023herbario}.
+
+Do ponto de vista científico e tecnológico, a pesquisa deverá documentar a informatização de um herbário didático de pequeno porte, contexto pouco atendido pelos sistemas analisados na \autoref{subsec:estudos-relacionados}. Os requisitos levantados, o modelo de dados alinhado ao \textit{Darwin Core} e as lições da avaliação poderão servir de referência para outros herbários em situação semelhante, na forma de prescrições, como prevê a DSR \cite{dresch2015dsr}. A adoção desse padrão também prepara o acervo para uma eventual integração com redes de dados de biodiversidade, como a \textit{speciesLink} \cite{incthvff2026}, sem que essa integração faça parte do escopo deste trabalho.
+
+Do ponto de vista acadêmico e institucional, o trabalho aproxima os cursos de Análise e Desenvolvimento de Sistemas e de Ciências Biológicas do campus e resulta em um produto mantido pela própria instituição. A documentação entregue deverá facilitar trabalhos futuros, como a exibição das coordenadas de coleta em mapa, já possibilitada pela PostGIS, ou o cadastro do restante do acervo.
+
+\subsection{INDICADORES DE ACOMPANHAMENTO}
+\label{subsec:indicadores}
+
+Para verificar se os resultados foram alcançados, definem-se os indicadores do \autoref{qua:indicadores}, coerentes com os critérios de avaliação da Etapa 5 (\autoref{subsubsec:etapa5}). As metas foram estabelecidas pelo autor como referência e poderão ser ajustadas com a equipe do herbário durante a definição dos requisitos.
+
+\begin{quadro}[H]
+    \centering
+    \caption{Indicadores de acompanhamento e metas}
+    \label{qua:indicadores}
+    \small
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.6cm}|}
+        \hline
+        \textbf{Indicador} & \textbf{Forma de medição} & \textbf{Meta} \\
+        \hline
+        Requisitos atendidos & Proporção dos requisitos classificados como essenciais no \textit{Product Backlog} que foram implementados e aceitos pela equipe do herbário & 100\% dos requisitos essenciais \\ \hline
+        Campos representados & Proporção dos campos identificados nas etiquetas e no livro de registro (Etapa 2) contemplados no modelo de dados & 100\% dos campos identificados \\ \hline
+        Exsicatas cadastradas & Número de exsicatas reais cadastradas na demonstração, com dados e fotografia & Ao menos 30 exsicatas \\ \hline
+        Conclusão das tarefas & Taxa de conclusão de cada tarefa do roteiro, por grupo de participantes & Ao menos 80\% dos participantes concluindo cada tarefa \\ \hline
+        Usabilidade percebida & Média da pontuação SUS de cada grupo \cite{brooke1996sus} & Média igual ou superior a 70 pontos \\ \hline
+        Andamento do desenvolvimento & Incrementos apresentados nas revisões das \textit{Sprints} em relação ao cronograma & Entregas nos meses previstos no \autoref{qua:cronograma} \\ \hline
+    \end{tabularx}
+    \fonte{Elaborado pelo autor.}
+\end{quadro}
+
+A meta de 70 pontos no SUS toma como referência a média geral de cerca de 70 pontos observada por \citeonline{bangor2009sus} em avaliações de diversos produtos, valor próximo do que os autores associaram ao adjetivo ``bom'' (71,4). Como o número de participantes é pequeno, os indicadores quantitativos serão interpretados em conjunto com as observações e as respostas abertas, sem pretensão de generalização (\autoref{subsec:analise-dados}).
 
 
 \section{RECURSOS}
@@ -424,13 +459,14 @@ A pesquisa envolverá as seguintes pessoas:
 \subsection{RECURSOS MATERIAIS E INFRAESTRUTURAIS}
 \label{subsec:recursos-materiais}
 
-O desenvolvimento será realizado no computador pessoal do autor, com tecnologias de código aberto e sem custo de licença: Node.js, TypeScript, React, PostgreSQL com a extensão PostGIS (\autoref{subsec:tecnologias}) e o sistema de controle de versões Git. A plataforma será implantada em um servidor do IFPI -- Campus Floriano, tanto para os testes quanto após a entrega. As fotografias das exsicatas utilizadas na demonstração serão feitas com o celular do autor. Serão utilizados ainda o acervo do herbário e o seu livro de registro, como fontes de dados, e material impresso para os termos de consentimento e os roteiros de avaliação.
-% VERIFICAR/ALINHAR: confirmar com o orientador e com a coordenação do campus a cessão DO SERVIDOR
+O desenvolvimento será realizado no computador pessoal do autor, com tecnologias de código aberto e sem custo de licença: Node.js, TypeScript, React, PostgreSQL com a extensão PostGIS (\autoref{subsec:tecnologias}) e o sistema de controle de versões Git. A plataforma será implantada em um servidor do IFPI -- Campus Floriano, tanto para os testes quanto após a entrega. As fotografias das exsicatas utilizadas na demonstração serão feitas com o celular do autor. Serão utilizados ainda o acervo do herbário e o seu livro de registro, como fontes de dados, e material impresso para os roteiros de tarefas e os questionários de avaliação.
 
 \subsubsection{Orçamento}
 \label{subsubsec:orcamento}
 
-A \autoref{tab:orcamento} sintetiza os custos previstos. Como os principais recursos já estão disponíveis ou são gratuitos, o único custo direto previsto é a impressão dos termos de consentimento e dos roteiros de avaliação, calculada para até 14 participantes, com duas vias de cada termo.
+A \autoref{tab:orcamento} sintetiza os custos previstos. Como os principais recursos já estão disponíveis ou são gratuitos, o único custo direto previsto é a impressão dos roteiros de tarefas e dos questionários de avaliação, calculada para até 14 participantes.
+
+% VER COM WILTON/TADEU A POSSIBILIDADE
 
 \begin{table}[H]
     \centering
@@ -445,7 +481,7 @@ A \autoref{tab:orcamento} sintetiza os custos previstos. Como os principais recu
         Celular para as fotografias das exsicatas & Próprio do autor & 0,00 \\
         Servidor para implantação da plataforma & Cedido pelo IFPI & 0,00 \\
         Softwares e bibliotecas (Node.js, TypeScript, React, PostgreSQL, PostGIS, Git) & Código aberto & 0,00 \\
-        Impressão dos TCLE, roteiros de tarefas e questionários (cerca de 100 páginas) & Recurso do autor & 50,00 \\
+        Impressão dos roteiros de tarefas e questionários (cerca de 100 páginas) & Recurso do autor & 50,00 \\
         \midrule
         \textbf{TOTAL} & & \textbf{50,00} \\
         \bottomrule
