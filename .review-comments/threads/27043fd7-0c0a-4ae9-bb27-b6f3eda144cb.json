@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "review-thread",
+  "id": "27043fd7-0c0a-4ae9-bb27-b6f3eda144cb",
+  "revision": 1,
+  "resource": {
+    "path": "projeto_de_pesquisa.tex"
+  },
+  "anchor": {
+    "kind": "text",
+    "range": {
+      "start": {
+        "line": 83,
+        "character": 178
+      },
+      "end": {
+        "line": 83,
+        "character": 195
+      }
+    },
+    "snapshot": " e pesquisadores.",
+    "before": "rbário do IFPI -- Campus Floriano e para a consulta pública do catálogo do acervo por visitantes",
+    "after": "\n\n\n\\subsubsection{Objetivos específicos}\n\\label{subsubsec:objetivos-especificos}\n\n\\begin{enumera",
+    "stale": false
+  },
+  "status": "open",
+  "comments": [
+    {
+      "id": "0f854da5-45e2-4e0f-be0f-bb573bc37d7e",
+      "body": "Adicionei pesquisadores, pois os visitantes geralmente estão buscado algo para um trabalho de pesquisa.",
+      "author": "Reviewer",
+      "createdAt": "2026-12-10T03:36:34.793Z",
+      "updatedAt": "2026-12-10T03:36:34.793Z"
+    }
+  ],
+  "tags": [],
+  "createdAt": "2026-12-10T03:36:34.793Z",
+  "updatedAt": "2026-12-10T03:36:34.800Z",
+  "metadata": {}
+}

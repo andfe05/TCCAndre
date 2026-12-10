@@ -1,20 +1,5 @@
 % !TEX root = ../projeto_de_pesquisa.tex
 % ========================================================================
-% CLASSE DO DOCUMENTO
-% ========================================================================
-\documentclass[
-    12pt,        % Tamanho da fonte principal
-    openany,     % Capitulos podem iniciar em qualquer pagina
-    oneside,     % Impressao apenas frente
-    a4paper,     % Formato A4
-    english,     % Idioma adicional
-    french,      % Idioma adicional
-    spanish,     % Idioma adicional
-    brazil,      % Idioma principal
-    article      % Formato de artigo/projeto (estruturação por seções conforme NBR 14724:2024)
-]{abntex2}
-
-% ========================================================================
 % PACOTES FUNDAMENTAIS
 % ========================================================================
 
@@ -24,8 +9,8 @@
 \usepackage{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 
-% Idioma
-\usepackage[brazil]{babel}
+% Idioma (já carregado pelas opções da classe abntex2)
+% \usepackage[brazil]{babel}
 
 % Regras ABNT / referencias
 \usepackage[alf,abnt-and-type=e,abnt-emphasize=bf,abnt-etal-list=0,abnt-etal-cite=3]{abntex2cite}
@@ -58,7 +43,7 @@
 % Listas, siglas e simbolos
 \usepackage{enumitem}
 \usepackage{acronym}
-\usepackage{nomencl}
+% \usepackage{nomencl} % Desativado: não utilizado e incompatível com tocbasic/memoir no TeX Live atual
 
 % URLs
 \usepackage{url}
@@ -82,9 +67,9 @@
 % ========================================================================
 % LISTAS E NOMES PADRAO
 % ========================================================================
-\renewcommand{\listfigurename}{LISTA DE ILUSTRACOES}
+\renewcommand{\listfigurename}{LISTA DE FIGURAS}
 \renewcommand{\listtablename}{LISTA DE TABELAS}
-\renewcommand{\nomname}{LISTA DE ABREVIATURAS E SIGLAS}
+% \renewcommand{\nomname}{LISTA DE ABREVIATURAS E SIGLAS}
 
 % ========================================================================
 % LEGENDAS E AUTOREF

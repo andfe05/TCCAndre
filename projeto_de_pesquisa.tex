@@ -19,8 +19,6 @@
     oneside,     % Impressão apenas frente
     a4paper,     % Formato A4
     english,     % Idioma adicional
-    french,      % Idioma adicional
-    spanish,     % Idioma adicional
     brazil,      % Idioma principal
     article      % Estruturação por seções (sem \chapter) conforme NBR 14724:2024
 ]{abntex2}
@@ -83,7 +81,8 @@ Os objetivos definem o que se pretende alcançar com a realização da pesquisa.
 \subsubsection{Objetivo geral}
 \label{subsubsec:objetivo-geral}
 
-Desenvolver uma plataforma web para o registro e a organização das exsicatas do Herbário do IFPI -- Campus Floriano e para a consulta pública do catálogo do acervo por visitantes.
+Desenvolver uma plataforma web para o registro e a organização das exsicatas do Herbário do IFPI -- Campus Floriano e para a consulta pública do catálogo do acervo por visitantes e pesquisadores.
+
 
 \subsubsection{Objetivos específicos}
 \label{subsubsec:objetivos-especificos}
@@ -131,9 +130,6 @@ O Herbário do IFPI -- Campus Floriano teve origem nas primeiras exsicatas produ
 \subsection{COLETA, HERBORIZAÇÃO E CATALOGAÇÃO DO ACERVO} 
 \label{subsec:coleta-catalogacao}
 
-% https://www.researchgate.net/profile/Rodrigo-Polisel
-%https://www.researchgate.net/profile/Suzana-Ursi
-
 A obtenção de um exemplar de herbário segue um conjunto de procedimentos, que vai da coleta em campo à catalogação, e que assegura a qualidade da pesquisa e a credibilidade científica da coleção \cite{freitas2021coleta}. Esta subseção resume essas etapas com base em um guia prático de coleta de material botânico e em trabalhos sobre a curadoria e a digitalização de acervos; os procedimentos específicos adotados pela equipe do Herbário do IFPI -- Campus Floriano serão complementados com os manuais utilizados por ela.
 
 \subsubsection{Coleta em campo}
@@ -158,7 +154,7 @@ A \autoref{fig:exsicata-ifpi} mostra uma exsicata do acervo atual do herbário, 
     \centering
     \caption{Exsicata de umbu (\textit{Spondias tuberosa}) do Herbário do IFPI -- Campus Floriano}
     \label{fig:exsicata-ifpi}
-    \includegraphics[width=0.55\textwidth]{img/exsicata_herbario_ifpi.jpg}
+    \includegraphics[width=0.55\textwidth]{img/exsicata_herbario_ifpi_corrigido.jpg}
     \fonte{Acervo do Herbário do IFPI -- Campus Floriano. Fotografia do autor (2026).}
 \end{figure}
 
@@ -280,7 +276,7 @@ Quanto aos procedimentos técnicos, adota-se a DSR como método principal, apoia
 
 A DSR tem como base a distinção proposta por \citeonline{simon1996} entre as ciências naturais e as ciências do artificial. Para o autor, uma ciência natural é um corpo de conhecimento sobre uma classe de objetos ou fenômenos do mundo, preocupado em descrever como as coisas são; o mundo em que se vive hoje, porém, é muito mais artificial, isto é, produzido pelo ser humano, do que natural. Os objetos artificiais são sintetizados pelo ser humano, podem ser caracterizados em termos de funções, objetivos e adaptação e, sobretudo quando estão sendo projetados, são discutidos em termos imperativos, ou seja, de como deveriam ser, e não apenas descritivos \cite{simon1996}. Uma ciência do artificial ocupa-se, portanto, da síntese, e não apenas da análise.
 
-\citeonline{simon1996} propõe compreender o artefato como um ponto de encontro, uma interface, entre um ambiente interno, formado pela substância e pela organização do próprio artefato, e um ambiente externo, formado pelo meio em que ele opera. Se o ambiente interno for adequado ao externo, ou vice-versa, o artefato cumprirá o propósito para o qual foi concebido \cite{simon1996}. Nesta pesquisa, o ambiente interno corresponde à organização da plataforma: o modelo de dados, o \textit{back-end}, o \textit{front-end} e as tecnologias descritas na \autoref{subsec:tecnologias}. O ambiente externo corresponde ao herbário: a rotina de coleta, herborização e tombamento (\autoref{subsec:coleta-catalogacao}), a equipe responsável, os estudantes e visitantes que consultam o acervo e as condições do próprio campus. O êxito da plataforma depende da adequação entre esses dois ambientes, e é essa adequação que as etapas de demonstração e avaliação procuram verificar.\\
+\citeonline{simon1996} propõe compreender o artefato como um ponto de encontro, uma interface, entre um ambiente interno, formado pela substância e pela organização do próprio artefato, e um ambiente externo, formado pelo meio em que ele opera. Se o ambiente interno for adequado ao externo, ou vice-versa, o artefato cumprirá o propósito para o qual foi concebido \cite{simon1996}. Nesta pesquisa, o ambiente interno corresponde à organização da plataforma: o modelo de dados, o \textit{back-end}, o \textit{front-end} e as tecnologias descritas na \autoref{subsec:tecnologias}. O ambiente externo corresponde ao herbário: a rotina de coleta, herborização e tombamento (\autoref{subsec:coleta-catalogacao}), a equipe responsável, os estudantes e visitantes que consultam o acervo e as condições do próprio campus. O êxito da plataforma depende da adequação entre esses dois ambientes, e é essa adequação que as etapas de demonstração e avaliação procuram verificar.
 
 O autor também destaca o caráter empírico do estudo de sistemas computacionais. Ao tratar dos primeiros sistemas de tempo compartilhado, \citeonline{simon1996} relata que a teoria disponível não permitia prever como eles se comportariam diante das demandas dos usuários, de modo que o caminho foi construí-los, observar seu comportamento e modificá-los e aperfeiçoá-los em estágios sucessivos. Essa ideia sustenta a natureza iterativa adotada neste trabalho: a plataforma será construída em incrementos e ajustada a partir da observação de seu uso pela equipe do herbário.
 
@@ -465,10 +461,6 @@ O desenvolvimento será realizado no computador pessoal do autor, com tecnologia
 \label{subsubsec:orcamento}
 
 A \autoref{tab:orcamento} sintetiza os custos previstos. Como os principais recursos já estão disponíveis ou são gratuitos, o único custo direto previsto é a impressão dos roteiros de tarefas e dos questionários de avaliação, calculada para até 14 participantes.
-
-% VER COM WILTON/TADEU A POSSIBILIDADE
-
-% VER COM WILTON/TADEU A POSSIBILIDADE
 
 \begin{table}[H]
     \centering

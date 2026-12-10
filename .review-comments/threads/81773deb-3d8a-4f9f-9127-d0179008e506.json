@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "review-thread",
+  "id": "81773deb-3d8a-4f9f-9127-d0179008e506",
+  "revision": 1,
+  "resource": {
+    "path": "projeto_de_pesquisa.tex"
+  },
+  "anchor": {
+    "kind": "text",
+    "range": {
+      "start": {
+        "line": 78,
+        "character": 0
+      },
+      "end": {
+        "line": 78,
+        "character": 201
+      }
+    },
+    "snapshot": "Os objetivos definem o que se pretende alcançar com a realização da pesquisa. Devem ser formulados de forma clara e precisa, utilizando verbos no infinitivo que expressem ações concretas e mensuráveis.",
+    "before": " digitalização em um herbário universitário.\n\n\n\\subsection{OBJETIVOS}\n\\label{subsec:objetivos}\n\n",
+    "after": "\n\n\\subsubsection{Objetivo geral}\n\\label{subsubsec:objetivo-geral}\n\nDesenvolver uma plataforma we",
+    "stale": false
+  },
+  "status": "open",
+  "comments": [
+    {
+      "id": "3093892e-347c-413e-8081-dc5c000e2243",
+      "body": "Texto de orientação do template. remova/reescreva",
+      "author": "Reviewer",
+      "createdAt": "2026-12-10T03:34:52.886Z",
+      "updatedAt": "2026-12-10T03:34:52.886Z"
+    }
+  ],
+  "tags": [],
+  "createdAt": "2026-12-10T03:34:52.886Z",
+  "updatedAt": "2026-12-10T03:34:52.909Z",
+  "metadata": {}
+}

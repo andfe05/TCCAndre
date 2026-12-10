@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "review-thread",
+  "id": "1996c404-579e-4aa1-8fcd-aaeaee4cf4bd",
+  "revision": 2,
+  "resource": {
+    "path": "referencias.bib"
+  },
+  "anchor": {
+    "kind": "text",
+    "range": {
+      "start": {
+        "line": 79,
+        "character": 0
+      },
+      "end": {
+        "line": 91,
+        "character": 0
+      }
+    },
+    "snapshot": "\n% DUVIDA DE COMO MARCAR O TIPO DE TRABALHO ACADÊMICO (LICENCIATURA, MESTRADO, DOUTORADO, ETC.)\n\n@monography{lopes2023herbario,\n  author  = {Lopes, Wanderson dos Santos},\n  title   = {Do campo à exsicata: um percurso que encanta},\n  school  = {Instituto Federal de Educação, Ciência e Tecnologia do Piauí, Campus Floriano},\n  address = {Floriano},\n  year    = {2023},\n  type    = {Licenciatura em Ciências Biológicas},\n  note    = {14 f.}\n}\n",
+    "before": "volume  = {9},\n  pages   = {e106883},\n  year    = {2023},\n  doi     = {10.3897/rio.9.e106883}\n}\n",
+    "after": "\n% ========================================================================\n% DOCUMENTOS ELETRÔN",
+    "stale": true
+  },
+  "status": "open",
+  "comments": [
+    {
+      "id": "0a434079-8fd1-497e-8083-62fa59963834",
+      "body": "Duvida de formato aqui. não é monografia, mas TCC é, geralmente, marcado assim.",
+      "author": "Reviewer",
+      "createdAt": "2026-12-10T09:26:59.499Z",
+      "updatedAt": "2026-12-10T09:26:59.499Z"
+    }
+  ],
+  "tags": [],
+  "createdAt": "2026-12-10T09:26:59.499Z",
+  "updatedAt": "2026-12-10T09:29:51.465Z",
+  "metadata": {}
+}

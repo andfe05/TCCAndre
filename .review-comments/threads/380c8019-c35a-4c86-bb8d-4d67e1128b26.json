@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "kind": "review-thread",
+  "id": "380c8019-c35a-4c86-bb8d-4d67e1128b26",
+  "revision": 1,
+  "resource": {
+    "path": "projeto_de_pesquisa.tex"
+  },
+  "anchor": {
+    "kind": "text",
+    "range": {
+      "start": {
+        "line": 64,
+        "character": 0
+      },
+      "end": {
+        "line": 64,
+        "character": 297
+      }
+    },
+    "snapshot": "O problema de pesquisa constitui o elemento central que orienta todo o desenvolvimento do estudo. Conforme \\citeonline{gil2019}, um problema bem formulado deve ser claro, preciso e operacional, permitindo a definição de objetivos específicos e a escolha de métodos adequados para sua investigação.",
+    "before": "om o projeto de conclusão de curso.\n\n\\subsection{PROBLEMA DE PESQUISA}\n\\label{subsec:problema}\n\n",
+    "after": "\n\nNo contexto desta pesquisa, observa-se que as informações sobre as exsicatas do Herbário do IF",
+    "stale": false
+  },
+  "status": "open",
+  "comments": [
+    {
+      "id": "0d626a53-61cb-45ea-afe7-aac35d1b1117",
+      "body": "Isso é do template. não precisa ",
+      "author": "Reviewer",
+      "createdAt": "2026-12-10T03:33:21.946Z",
+      "updatedAt": "2026-12-10T03:33:21.946Z"
+    }
+  ],
+  "tags": [],
+  "createdAt": "2026-12-10T03:33:21.946Z",
+  "updatedAt": "2026-12-10T03:33:21.952Z",
+  "metadata": {}
+}

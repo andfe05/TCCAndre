@@ -307,12 +307,33 @@
 % CONFIGURAÇÕES DE SUMÁRIO
 % ========================================================================
 
-% Personalização do sumário conforme NBR 6027:2012
+% Personalização do sumário conforme NBR 6027:2012 e Manual IFPI 2024
+% (uniformidade tipográfica e tamanho 12pt em todos os níveis)
 \setlength{\cftbeforechapterskip}{0pt}
-\renewcommand{\cftchapterfont}{\bfseries}
-\renewcommand{\cftchapterpagefont}{\bfseries}
+\renewcommand{\cftchapterfont}{\bfseries\normalsize}
+\renewcommand{\cftchapterpagefont}{\bfseries\normalsize}
 
-% Configuração de profundidade do sumário (até 3 níveis)
+% Seção primária (\section): Caixa alta, negrito, 12pt
+\renewcommand{\cftsectionfont}{\bfseries\normalsize}
+\renewcommand{\cftsectionpagefont}{\bfseries\normalsize}
+
+% Seção secundária (\subsection): Caixa alta, sem negrito, 12pt
+\renewcommand{\cftsubsectionfont}{\normalfont\normalsize}
+\renewcommand{\cftsubsectionpagefont}{\normalfont\normalsize}
+
+% Seção terciária (\subsubsection): Caixa baixa, negrito, 12pt
+\renewcommand{\cftsubsubsectionfont}{\bfseries\normalsize}
+\renewcommand{\cftsubsubsectionpagefont}{\bfseries\normalsize}
+
+% Seção quaternária (\paragraph): Caixa baixa, itálico, 12pt
+\renewcommand{\cftparagraphfont}{\itshape\normalsize}
+\renewcommand{\cftparagraphpagefont}{\itshape\normalsize}
+
+% Seção quinária (\subparagraph): Caixa baixa, regular (sem negrito/itálico), 12pt
+\renewcommand{\cftsubparagraphfont}{\normalfont\normalsize}
+\renewcommand{\cftsubparagraphpagefont}{\normalfont\normalsize}
+
+% Configuração de profundidade do sumário (até 5 níveis: primária a quinária)
 \setcounter{tocdepth}{5}
 \setcounter{secnumdepth}{5}
 
@@ -585,14 +606,14 @@
 \renewcommand{\ABNTEXsubsubsectionfontsize}{\normalsize}
 
 % Configuração de títulos de seções quaternárias (Quaternárias: Caixa Baixa, Itálico)
-\renewcommand{\ABNTEXparagraphfont}{\itshape}
-\renewcommand{\ABNTEXparagraphfontsize}{\normalsize}
+\providecommand{\ABNTEXparagraphfont}{\itshape}
+\providecommand{\ABNTEXparagraphfontsize}{\normalsize}
 \setparaheadstyle{\itshape\normalsize}
 \setafterparaskip{1ex plus 0.2ex}
 
 % Configuração de títulos de seções quinárias (Quinárias: Caixa Baixa, Regular/Sem Negrito/Sem Itálico)
-\renewcommand{\ABNTEXsubparagraphfont}{\normalfont}
-\renewcommand{\ABNTEXsubparagraphfontsize}{\normalsize}
+\providecommand{\ABNTEXsubparagraphfont}{\normalfont}
+\providecommand{\ABNTEXsubparagraphfontsize}{\normalsize}
 \setsubparaheadstyle{\normalfont\normalsize}
 \setaftersubparaskip{1ex plus 0.2ex}
 
@@ -688,7 +709,7 @@
 \addto\captionsbrazil{%
   \renewcommand{\resumoname}{\bfseries\MakeUppercase{Resumo}}%
   \renewcommand{\abstractname}{\bfseries\MakeUppercase{Abstract}}%
-  \renewcommand{\listfigurename}{\bfseries\MakeUppercase{Lista de Ilustrações}}%
+  \renewcommand{\listfigurename}{\bfseries\MakeUppercase{Lista de Figuras}}%
   \renewcommand{\listtablename}{\bfseries\MakeUppercase{Lista de Tabelas}}%
   \renewcommand{\listofquadroname}{\bfseries\MakeUppercase{Lista de Quadros}}%
   \renewcommand{\contentsname}{\bfseries\MakeUppercase{Sumário}}%
